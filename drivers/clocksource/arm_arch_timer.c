@@ -1332,7 +1332,7 @@ static int __init arch_timer_of_init(struct device_node *np)
 	}
 
 	/* On some systems, the counter stops ticking when in suspend. */
-	arch_counter_suspend_stop = of_property_read_bool(np,
+	arch_counter_suspend_stop = IS_ENABLED(CONFIG_SOC_EXYNOS3830) || of_property_read_bool(np,
 							 "arm,no-tick-in-suspend");
 
 	ret = arch_timer_register();
