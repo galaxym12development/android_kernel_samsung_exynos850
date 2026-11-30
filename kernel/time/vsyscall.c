@@ -52,10 +52,11 @@ static inline void update_vdso_data(struct vdso_data *vdata,
 
 	/* CLOCK_BOOTTIME */
 	vdso_ts		= &vdata[CS_HRES_COARSE].basetime[CLOCK_BOOTTIME];
-	vdso_ts->sec	= tk->xtime_sec + tk->wall_to_monotonic.tv_sec;
+	vdso_ts->sec	= tk->xtime_sec + tk->wall_to_monotonic.tv_sec +
+			  tk->monotonic_to_boot.tv_sec;
 	nsec = tk->tkr_mono.xtime_nsec;
 	nsec += ((u64)(tk->wall_to_monotonic.tv_nsec +
-		       ktime_to_ns(tk->offs_boot)) << tk->tkr_mono.shift);
+		       tk->monotonic_to_boot.tv_nsec) << tk->tkr_mono.shift);
 	while (nsec >= (((u64)NSEC_PER_SEC) << tk->tkr_mono.shift)) {
 		nsec -= (((u64)NSEC_PER_SEC) << tk->tkr_mono.shift);
 		vdso_ts->sec++;
